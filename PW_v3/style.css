@@ -310,6 +310,18 @@ nav a.here {
   margin-bottom: 1.4em;
 }
 
+/* "links: itch.io github" under a title. The gap between the links is a
+   margin rather than a separator character, so nothing has to be stripped
+   when an entry has only one of them. */
+.entry-links {
+  font-size: 14px;
+  color: var(--dim);
+  margin: -1em 0 1.6em;
+}
+.entry-links a {
+  margin-left: 0.7em;
+}
+
 .entry-section {
   margin-bottom: 2em;
 }
