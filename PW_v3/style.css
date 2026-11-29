@@ -412,6 +412,17 @@ nav a.here {
   margin-bottom: 2em;
 }
 
+/* The about-me heading is deliberately larger than the other two section
+   headings -- it is the one people land on, so it should not read as just
+   another label. The photo sits lower to give it the room. */
+.index-section > h2.about-heading {
+  font-size: 21px;
+}
+.profile-photo {
+  width: 200px;
+  margin: 1.6em 0 0.75em;
+}
+
 /* ---------- RESPONSIVE ---------- */
 
 /* Tablets and small screens */
