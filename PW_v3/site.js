@@ -77,7 +77,6 @@
     '<path d="' + d + '" stroke="#fff" stroke-width="' + i + '" fill="none" stroke-linecap="round"/>';
   const still =
     limb('M63,112 L62,130', 24, 13) + limb('M87,112 L88,130', 24, 13) +   // legs
-    limb('M45,98 L34,112') +                                                // near arm, hanging
     '<path d="M57,120 Q43,120 43,106 V86 C43,65 57,53 75,53 C93,53 107,65 107,86 V106 Q107,120 93,120 Z"/>' +
     '<circle cx="60" cy="73" r="3.5" fill="#000" stroke="none"/>' +
     '<circle cx="75" cy="73" r="3.5" fill="#000" stroke="none"/>' +
@@ -93,19 +92,15 @@
     // rest of him follows, down to his feet. Pivot is his bottom corner by
     // the frame, so his feet stay hidden longest.
     const lean = -32 + 28 * p, dx = 107 - 64 * (0.22 + 0.62 * p);
-    // the far hand grips the frame at head height: the window-edge point
-    // (148, 70) taken back into his own leaned coordinates...
-    const r = -lean * Math.PI / 180, ex = 148 - dx - 107, ey = 70 - 121;
-    let hx = ex * Math.cos(r) - ey * Math.sin(r) + 107;
-    let hy = ex * Math.sin(r) + ey * Math.cos(r) + 121;
-    // ...but the arm is not allowed to stretch: it gets shorter as he comes out
-    const reach = 40 - 18 * p, len = Math.hypot(hx - 104, hy - 94);
-    if (len > reach) { hx = 104 + (hx - 104) * reach / len; hy = 94 + (hy - 94) * reach / len; }
-    const arm = 'M104,94 Q' + ((104 + hx) / 2).toFixed(1) + ',' + ((94 + hy) / 2 - 6).toFixed(1) +
-      ' ' + hx.toFixed(1) + ',' + hy.toFixed(1);
+    const r = lean * Math.PI / 180, cos = Math.cos(r), sin = Math.sin(r);
+    // The near arm hangs toward the ground whatever his lean -- gravity, not
+    // his body, decides where it points.
+    const vx = -0.33, vy = 0.94;                         // down and a touch outward
+    const dxl = vx * cos + vy * sin, dyl = -vx * sin + vy * cos;
+    const near = 'M45,98 L' + (45 + dxl * 17).toFixed(1) + ',' + (98 + dyl * 17).toFixed(1);
     peek.innerHTML =
       '<g transform="translate(' + dx.toFixed(2) + ',0) rotate(' + lean.toFixed(2) + ',107,121)"' +
-      ' stroke="#000" stroke-width="8" stroke-linejoin="round" fill="#fff">' + still + limb(arm) + '</g>';
+      ' stroke="#000" stroke-width="8" stroke-linejoin="round" fill="#fff">' + limb(near) + still + '</g>';
   };
   addEventListener('scroll', () => {
     if (queued) return;
