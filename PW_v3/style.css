@@ -428,9 +428,9 @@ nav a.here {
 #peek-egg {
   position: fixed;
   right: 0;
-  bottom: 12vh;
+  bottom: calc(12vh - 23px);
   width: 140px;
-  height: 140px;
+  height: 163px;
   pointer-events: none;
   z-index: 3;
 }

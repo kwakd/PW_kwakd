@@ -68,7 +68,7 @@
   const NS = 'http://www.w3.org/2000/svg';
   const peek = document.createElementNS(NS, 'svg');
   peek.id = 'peek-egg';
-  peek.setAttribute('viewBox', '0 0 150 150');
+  peek.setAttribute('viewBox', '0 0 150 175');   // extra room below: leaning hard swings his near arm down past 150
   peek.setAttribute('aria-hidden', 'true');
   document.body.appendChild(peek);
 
@@ -93,18 +93,13 @@
     // rest of him follows, down to his feet. Pivot is his bottom corner by
     // the frame, so his feet stay hidden longest.
     const lean = -32 + 28 * p, dx = 107 - 64 * (0.22 + 0.62 * p);
-    // the far hand grips the frame at head height. Head height moves as he
-    // leans, so find it in window space, then put the whole hand just inside
-    // the edge (x=141) -- any further right and the frame cuts it off -- and
-    // take that point back into his own leaned coordinates
-    const r = -lean * Math.PI / 180, cos = Math.cos(r), sin = Math.sin(r);
-    // (above his head while only his head is out, so it stays off his face)
-    const headY = 121 - (104 - 107) * sin + (74 - 30 * (1 - p) - 121) * cos;
-    const ex = 141 - dx - 107, ey = headY - 121;
-    let hx = ex * cos - ey * sin + 107;
-    let hy = ex * sin + ey * cos + 121;
+    // the far hand grips the frame at head height: the window-edge point
+    // (148, 70) taken back into his own leaned coordinates...
+    const r = -lean * Math.PI / 180, ex = 148 - dx - 107, ey = 70 - 121;
+    let hx = ex * Math.cos(r) - ey * Math.sin(r) + 107;
+    let hy = ex * Math.sin(r) + ey * Math.cos(r) + 121;
     // ...but the arm is not allowed to stretch: it gets shorter as he comes out
-    const reach = 60 - 38 * p, len = Math.hypot(hx - 104, hy - 94);
+    const reach = 40 - 18 * p, len = Math.hypot(hx - 104, hy - 94);
     if (len > reach) { hx = 104 + (hx - 104) * reach / len; hy = 94 + (hy - 94) * reach / len; }
     const arm = 'M104,94 Q' + ((104 + hx) / 2).toFixed(1) + ',' + ((94 + hy) / 2 - 6).toFixed(1) +
       ' ' + hx.toFixed(1) + ',' + hy.toFixed(1);
