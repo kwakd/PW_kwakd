@@ -435,11 +435,14 @@ nav a.here {
   z-index: 3;
 }
 
-/* Below this the content column runs edge to edge, so there is no margin for
-   him to stand in -- he would sit on top of the text. */
+/* Below this the content column runs nearly edge to edge, so he shrinks and
+   drops to the bottom corner, where he covers the least text. He never takes
+   a tap (pointer-events: none above). */
 @media (max-width: 860px) {
   #peek-egg {
-    display: none;
+    width: 92px;
+    height: 107px;
+    bottom: calc(2vh - 15px);
   }
 }
 
