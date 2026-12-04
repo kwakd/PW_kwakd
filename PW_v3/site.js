@@ -99,7 +99,7 @@
     let hx = ex * Math.cos(r) - ey * Math.sin(r) + 107;
     let hy = ex * Math.sin(r) + ey * Math.cos(r) + 121;
     // ...but the arm is not allowed to stretch
-    const reach = 34, len = Math.hypot(hx - 104, hy - 94);
+    const reach = 24, len = Math.hypot(hx - 104, hy - 94);
     if (len > reach) { hx = 104 + (hx - 104) * reach / len; hy = 94 + (hy - 94) * reach / len; }
     const arm = 'M104,94 Q' + ((104 + hx) / 2).toFixed(1) + ',' + ((94 + hy) / 2 - 6).toFixed(1) +
       ' ' + hx.toFixed(1) + ',' + hy.toFixed(1);
