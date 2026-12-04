@@ -62,29 +62,48 @@
      peering round a door frame. Fixed, pointer-events off, and skipped
      entirely on narrow screens where there is no margin for him to stand in
      (see #peek-egg in style.css). */
-  const peek = document.createElement('div');
+  // Drawn live as an SVG rather than a sprite, so the hand on the frame can stay
+  // on the window edge while the body slides out. Proportions are traced from
+  // img/logo/base.png (same 150-unit box); x=150 is the window edge.
+  const NS = 'http://www.w3.org/2000/svg';
+  const peek = document.createElementNS(NS, 'svg');
   peek.id = 'peek-egg';
+  peek.setAttribute('viewBox', '0 0 150 150');
   peek.setAttribute('aria-hidden', 'true');
-  peek.innerHTML =
-    '<img class="peek-body" alt="" src="' + root + 'img/logo/peek.svg">' +
-    '<img alt="" src="' + root + 'img/logo/peek-hands.svg">';
   document.body.appendChild(peek);
-  const body = peek.firstChild;
+
+  const limb = (d, o = 21, i = 11) =>
+    '<path d="' + d + '" stroke="#000" stroke-width="' + o + '" fill="none" stroke-linecap="round"/>' +
+    '<path d="' + d + '" stroke="#fff" stroke-width="' + i + '" fill="none" stroke-linecap="round"/>';
+  const still =
+    limb('M63,112 L62,130', 24, 13) + limb('M87,112 L88,130', 24, 13) +   // legs
+    limb('M45,98 L34,112') +                                                // near arm, hanging
+    '<path d="M57,120 Q43,120 43,106 V86 C43,65 57,53 75,53 C93,53 107,65 107,86 V106 Q107,120 93,120 Z"/>' +
+    '<circle cx="60" cy="73" r="3.5" fill="#000" stroke="none"/>' +
+    '<circle cx="75" cy="73" r="3.5" fill="#000" stroke="none"/>' +
+    '<path d="M63,81 H72" stroke-width="3"/>';
 
   let queued = false;
   const placePeek = () => {
     queued = false;
     const max = document.documentElement.scrollHeight - innerHeight;
     const p = max > 40 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
-    // a third of him at the top of the page, nearly all of him at the bottom
-    const out = 55 - p * 43;
-    // he cranes hardest when he is least out -- a head round the frame
-    // straightening up as the rest of him follows
-    const lean = -11 + p * 8;
-    const rise = p * -7;
-    body.style.transform =
-      'translate(' + out.toFixed(2) + '%, ' + rise.toFixed(2) + 'px) ' +
-      'rotate(' + lean.toFixed(2) + 'deg)';
+    // 42% of his body shows at the top of the page, 87% at the bottom; he
+    // cranes hardest when he is least out, pivoting on the corner by the frame
+    const dx = 107 - 64 * (0.42 + 0.45 * p), rise = -7 * p, lean = -11 + 8 * p;
+    // the far hand grips the frame at head height: the window-edge point
+    // (148, 70) taken back into his own leaned coordinates...
+    const r = -lean * Math.PI / 180, ex = 148 - dx - 107, ey = 70 - rise - 121;
+    let hx = ex * Math.cos(r) - ey * Math.sin(r) + 107;
+    let hy = ex * Math.sin(r) + ey * Math.cos(r) + 121;
+    // ...but the arm is not allowed to stretch: it gets shorter as he comes out
+    const reach = 40 - 18 * p, len = Math.hypot(hx - 104, hy - 94);
+    if (len > reach) { hx = 104 + (hx - 104) * reach / len; hy = 94 + (hy - 94) * reach / len; }
+    const arm = 'M104,94 Q' + ((104 + hx) / 2).toFixed(1) + ',' + ((94 + hy) / 2 - 6).toFixed(1) +
+      ' ' + hx.toFixed(1) + ',' + hy.toFixed(1);
+    peek.innerHTML =
+      '<g transform="translate(' + dx.toFixed(2) + ',' + rise.toFixed(2) + ') rotate(' + lean.toFixed(2) + ',107,121)"' +
+      ' stroke="#000" stroke-width="8" stroke-linejoin="round" fill="#fff">' + still + limb(arm) + '</g>';
   };
   addEventListener('scroll', () => {
     if (queued) return;

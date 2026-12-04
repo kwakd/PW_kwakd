@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="24 44 102 100" stroke="#000" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" fill="#fff">
-  <!-- the logo egg with no arms (they are round the frame, see peek-hands.svg), glancing left -->
-  <circle cx="62" cy="133" r="7"/>
-  <circle cx="88" cy="133" r="7"/>
-  <path d="M37,130 Q31,130 31,124 V92 C31,64 50,50 75,50 C100,50 119,64 119,92 V124 Q119,130 113,130 Z"/>
-  <circle cx="45" cy="76" r="2.5" fill="#000" stroke="none"/>
-  <circle cx="60" cy="76" r="2.5" fill="#000" stroke="none"/>
-  <path d="M49,86 H56" stroke-width="3"/>
-</svg>

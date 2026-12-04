@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 44 34 100" stroke="#000" stroke-width="7" stroke-linecap="round" fill="#fff">
-  <!-- two mitts curled round the window edge (x=34), one high, one low -->
-  <rect x="12" y="46" width="34" height="24" rx="11"/>
-  <path d="M15,54 H22 M15,62 H22" stroke-width="3.5"/>
-  <rect x="14" y="104" width="34" height="24" rx="11"/>
-  <path d="M17,112 H24 M17,120 H24" stroke-width="3.5"/>
-</svg>

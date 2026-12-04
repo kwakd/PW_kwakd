@@ -423,30 +423,16 @@ nav a.here {
   margin: 1.6em 0 0.75em;
 }
 
-/* The egg peeking round the right-hand edge of the window. site.js slides the
-   body out as you scroll; the hands stay put, gripping the edge, which is the
-   door frame. Decorative: aria-hidden, never takes a click. */
+/* The egg peeking round the right-hand edge of the window. site.js draws him
+   and slides him out as you scroll. Decorative: aria-hidden, never takes a click. */
 #peek-egg {
-  --peek-w: 100px;
   position: fixed;
   right: 0;
-  bottom: 14vh;
-  width: var(--peek-w);
-  height: var(--peek-w);
+  bottom: 12vh;
+  width: 140px;
+  height: 140px;
   pointer-events: none;
   z-index: 3;
-}
-#peek-egg img {
-  position: absolute;
-  right: 0;
-  top: 0;
-  height: 100%;
-}
-#peek-egg .peek-body {
-  width: 100%;
-  /* pivots on the corner he is hiding behind, so the tilt reads as a lean */
-  transform-origin: bottom right;
-  will-change: transform;
 }
 
 /* Below this the content column runs edge to edge, so there is no margin for
