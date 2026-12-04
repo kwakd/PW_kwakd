@@ -427,12 +427,18 @@ nav a.here {
    further out as you scroll; this is only where he stands. He is decorative,
    so he is aria-hidden and never takes a click. */
 #peek-egg {
+  --peek-w: 84px;
   position: fixed;
-  right: 0;
+  /* The sprite carries ~17% transparent padding on each side, so sliding the
+     element to the window edge only ever showed empty pixels. Hang that
+     padding off the edge instead, and what the window cuts is the character. */
+  right: calc(var(--peek-w) * -0.17);
   bottom: 14vh;
-  width: 84px;
+  width: var(--peek-w);
   height: auto;
-  transform: translateX(100%);
+  transform: translate(53%, 0) rotate(-11deg);
+  /* he pivots on the corner he is hiding behind, so the tilt reads as a lean
+     round the frame rather than the whole sprite rocking */
   transform-origin: bottom right;
   pointer-events: none;
   z-index: 3;

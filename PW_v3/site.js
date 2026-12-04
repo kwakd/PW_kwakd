@@ -73,10 +73,18 @@
   const placePeek = () => {
     queued = false;
     const max = document.documentElement.scrollHeight - innerHeight;
-    // a page too short to scroll has nothing for him to come out of
     const p = max > 40 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+    // About a fifth of him shows at the top of the page and two thirds at the
+    // bottom. The range starts at 53% rather than 100% because the sprite's
+    // transparent margin already hangs off the edge (see #peek-egg in the css).
+    const out = 53 - p * 30;
+    // he cranes hardest when he is least out -- a head round the frame
+    // straightening up as the rest of him follows
+    const lean = -11 + p * 8;
+    const rise = p * -7;
     peek.style.transform =
-      'translateX(' + (100 - p * 62).toFixed(2) + '%) rotate(' + (p * -7).toFixed(2) + 'deg)';
+      'translate(' + out.toFixed(2) + '%, ' + rise.toFixed(2) + 'px) ' +
+      'rotate(' + lean.toFixed(2) + 'deg)';
   };
   addEventListener('scroll', () => {
     if (queued) return;
