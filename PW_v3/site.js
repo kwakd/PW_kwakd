@@ -62,27 +62,27 @@
      peering round a door frame. Fixed, pointer-events off, and skipped
      entirely on narrow screens where there is no margin for him to stand in
      (see #peek-egg in style.css). */
-  const peek = document.createElement('img');
+  const peek = document.createElement('div');
   peek.id = 'peek-egg';
-  peek.alt = '';
   peek.setAttribute('aria-hidden', 'true');
-  peek.src = root + settings.logoImages[0];
+  peek.innerHTML =
+    '<img class="peek-body" alt="" src="' + root + 'img/logo/peek.svg">' +
+    '<img alt="" src="' + root + 'img/logo/peek-hands.svg">';
   document.body.appendChild(peek);
+  const body = peek.firstChild;
 
   let queued = false;
   const placePeek = () => {
     queued = false;
     const max = document.documentElement.scrollHeight - innerHeight;
     const p = max > 40 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
-    // About a fifth of him shows at the top of the page and two thirds at the
-    // bottom. The range starts at 53% rather than 100% because the sprite's
-    // transparent margin already hangs off the edge (see #peek-egg in the css).
-    const out = 53 - p * 30;
+    // a third of him at the top of the page, nearly all of him at the bottom
+    const out = 55 - p * 43;
     // he cranes hardest when he is least out -- a head round the frame
     // straightening up as the rest of him follows
     const lean = -11 + p * 8;
     const rise = p * -7;
-    peek.style.transform =
+    body.style.transform =
       'translate(' + out.toFixed(2) + '%, ' + rise.toFixed(2) + 'px) ' +
       'rotate(' + lean.toFixed(2) + 'deg)';
   };
@@ -106,7 +106,6 @@
       while (next === cur && settings.logoImages.length > 1);
       cur = next;
       logo.src = root + settings.logoImages[next];
-      peek.src = logo.src;        // the one at the edge wears the same skin
     });
   }
 })();
