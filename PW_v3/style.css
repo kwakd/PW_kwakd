@@ -428,7 +428,7 @@ nav a.here {
 #peek-egg {
   position: fixed;
   right: 0;
-  top: 0;
+  bottom: 12vh;
   width: 140px;
   height: 140px;
   pointer-events: none;

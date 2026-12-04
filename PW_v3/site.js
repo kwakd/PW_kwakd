@@ -88,13 +88,11 @@
     queued = false;
     const max = document.documentElement.scrollHeight - innerHeight;
     const p = max > 40 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
-    // 42% of his body shows at the top of the page, 87% at the bottom; he
-    // cranes hardest when he is least out, pivoting on the corner by the frame
-    const dx = 107 - 64 * (0.42 + 0.45 * p), lean = -11 + 8 * p;
-    // and he travels down the frame with you: near the top of the window at
-    // the top of the page, near the bottom at the bottom
-    const top = innerHeight * 0.12, bottom = innerHeight * 0.88 - 140;
-    peek.style.transform = 'translateY(' + (top + (bottom - top) * p).toFixed(1) + 'px)';
+    // He comes out top first: at the top of the page he is leaning hard, so
+    // only his head clears the frame; as you scroll he straightens up and the
+    // rest of him follows, down to his feet. Pivot is his bottom corner by
+    // the frame, so his feet stay hidden longest.
+    const lean = -32 + 28 * p, dx = 107 - 64 * (0.22 + 0.62 * p);
     // the far hand grips the frame at head height: the window-edge point
     // (148, 70) taken back into his own leaned coordinates...
     const r = -lean * Math.PI / 180, ex = 148 - dx - 107, ey = 70 - 121;
