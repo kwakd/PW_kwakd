@@ -127,8 +127,8 @@ nav {
   align-items: center;
 }
 .nav-logo img {
-  width: 64px;
-  height: 64px;
+  width: 84px;
+  height: 84px;
   image-rendering: pixelated;
   object-fit: contain;
   cursor: default;
@@ -428,7 +428,7 @@ nav a.here {
 #peek-egg {
   position: fixed;
   right: 0;
-  bottom: 12vh;
+  top: 0;
   width: 140px;
   height: 140px;
   pointer-events: none;

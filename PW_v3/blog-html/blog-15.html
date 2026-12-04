@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>entry #15: racerproto — david kwak</title>
+    <meta name="description" content="December opened with racerproto getting ready for other people: room for eight eggs on every course, one visual language for every hazard, and a lot of new cosmetics." />
+    <link rel="canonical" href="https://kwakd.netlify.app/blog-html/blog-15.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="entry #15: racerproto — david kwak" />
+    <meta property="og:description" content="December opened with racerproto getting ready for other people: room for eight eggs on every course, one visual language for every hazard, and a lot of new cosmetics." />
+    <meta property="og:url" content="https://kwakd.netlify.app/blog-html/blog-15.html" />
+    <meta property="og:image" content="https://kwakd.netlify.app/img/blog/b15/b15_sc.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="preload" href="../img/testCharA.png" as="image" />
+    <link rel="icon" href="../img/favicon.ico?v=3" />
+  </head>
+  <body>
+    <!-- anti-flash: apply dark class and button label before first paint -->
+    <script>
+      var _dark = localStorage.getItem("kwakd-dark") === "true";
+      if (_dark) document.body.classList.add("dark");
+      document.addEventListener("DOMContentLoaded", function () {
+        var btn = document.getElementById("dm-btn");
+        if (btn) btn.textContent = _dark ? "[light-mode]" : "[dark-mode]";
+      });
+    </script>
+
+    <nav>
+      <div class="nav-inner">
+        <span class="nav-logo">
+          <img
+            id="nav-logo"
+            src="../img/testCharA.png"
+            alt="logo"
+            title="click me..."
+            width="64"
+            height="64"
+          />
+        </span>
+        <a href="../index.html">about me + playground</a>
+        <a class="here" href="../blog.html">blog</a>
+        <a href="../project.html">projects</a>
+        <button class="dm-btn" id="dm-btn">toggle dark mode</button>
+      </div>
+    </nav>
+
+    <div class="page">
+      <a class="back" href="../blog.html">blog</a>
+
+      <div class="entry-nav">
+        <a class="older" href="blog-14.html">#14: grow / chess / million-fish / racerproto</a>
+      </div>
+
+      <img
+        class="entry-hero"
+        src="../img/blog/b15/b15_sc.jpg"
+        alt="entry #15 screenshot"
+      />
+      <p class="entry-meta">december-2026</p>
+      <h1 class="entry-title">
+        entry #15: <em>racerproto</em>
+      </h1>
+
+      <div class="entry-section">
+        <div class="entry-section-head">december-2026 [week 1] [racerproto]</div>
+        <p>
+          The first days of December were about getting
+          <strong>racerproto</strong> ready for other people. Online parties
+          now hold up to <strong>eight eggs</strong>, so every course opening
+          got wide enough for all of them: the butter path, the fridge shelf,
+          the traffic jam (four lanes now) and a twin ridge on Snowcap. A few
+          sections stay narrow on purpose, because they are meant to be the
+          hard bits. Shoves in online races now actually reach the other
+          players, and the results screen reports what really happened.
+        </p>
+        <p>
+          Every course also speaks <strong>one visual language</strong> now. A
+          red X means the floor is about to drop. Lime pads with white
+          chevrons launch you. An orange-and-cream striped arch is the way into
+          a shortcut. Hazard stripes mean a pool you should not fall into. Checkpoints went from a
+          pole, a flag and a disc to a cyan line across the course that
+          flashes and chimes when you cross it. None of the marks has a
+          collider, so none of them changes a jump.
+        </p>
+        <img
+          src="../img/blog/b15/b15_picnic.jpg"
+          alt="racerproto — the picnic park half of Breakfast Rush"
+          loading="lazy" decoding="async"
+        />
+        <p>
+          Breakfast Rush stopped being grey boxes. The kitchen half has toon
+          shading and a real room around it, with a window over the sink onto
+          a little garden. The picnic park half has a cake, a pond, coolers
+          and a dog. The kitchen pieces come out of a Blender script, so the
+          set can grow without hand-modelling every jar.
+        </p>
+        <p>
+          And a lot of cosmetics, maybe too many: across three merges, the
+          last two of them versions <strong>0.2</strong> and
+          <strong>0.3</strong>, <strong>31 legendary sets</strong> and 58 epic
+          ones. Each legendary has a live effect: a Phoenix with burning wings, a
+          Kitsune with nine swaying tails, a Disco DJ with a mirror ball that
+          throws coloured spots, a UFO with a tractor beam. Some skins change
+          while you race: Speed Demon glows, Bubble Wrap pops and Rally Driver
+          gets muddy. The closet got restyled to fit all of that, and the
+          mirror got a search box and a view that groups sets by tier.
+        </p>
+        <img
+          src="../img/blog/b15/b15_closet.jpg"
+          alt="racerproto — the restyled closet"
+          loading="lazy" decoding="async"
+        />
+        <p>
+          The project has proper version numbers now, with a changelog, and
+          the tests run in CI instead of only on my machine. There is also a
+          written game brief, which is the first time the whole thing has been
+          described in one place instead of living in my head.
+        </p>
+      </div>
+    </div>
+
+    <script src="../site.js"></script>
+  </body>
+</html>
