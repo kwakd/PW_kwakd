@@ -56,6 +56,36 @@
     } catch (_) {}
   }
 
+  /* ── Peeking egg ──
+     He hides behind the right-hand edge of the window, next to the scrollbar,
+     and leans further out the further down the page you get -- someone
+     peering round a door frame. Fixed, pointer-events off, and skipped
+     entirely on narrow screens where there is no margin for him to stand in
+     (see #peek-egg in style.css). */
+  const peek = document.createElement('img');
+  peek.id = 'peek-egg';
+  peek.alt = '';
+  peek.setAttribute('aria-hidden', 'true');
+  peek.src = root + settings.logoImages[0];
+  document.body.appendChild(peek);
+
+  let queued = false;
+  const placePeek = () => {
+    queued = false;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    // a page too short to scroll has nothing for him to come out of
+    const p = max > 40 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+    peek.style.transform =
+      'translateX(' + (100 - p * 62).toFixed(2) + '%) rotate(' + (p * -7).toFixed(2) + 'deg)';
+  };
+  addEventListener('scroll', () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(placePeek);
+  }, { passive: true });
+  addEventListener('resize', placePeek);
+  placePeek();
+
   /* ── Logo 5-click easter egg ── */
   const logo = document.getElementById('nav-logo');
   if (logo && settings.logoImages.length > 1) {
@@ -68,6 +98,7 @@
       while (next === cur && settings.logoImages.length > 1);
       cur = next;
       logo.src = root + settings.logoImages[next];
+      peek.src = logo.src;        // the one at the edge wears the same skin
     });
   }
 })();

@@ -423,6 +423,30 @@ nav a.here {
   margin: 1.6em 0 0.75em;
 }
 
+/* The egg peeking round the right-hand edge of the window. site.js leans him
+   further out as you scroll; this is only where he stands. He is decorative,
+   so he is aria-hidden and never takes a click. */
+#peek-egg {
+  position: fixed;
+  right: 0;
+  bottom: 14vh;
+  width: 84px;
+  height: auto;
+  transform: translateX(100%);
+  transform-origin: bottom right;
+  pointer-events: none;
+  z-index: 3;
+  will-change: transform;
+}
+
+/* Below this the content column runs edge to edge, so there is no margin for
+   him to stand in -- he would sit on top of the text. */
+@media (max-width: 860px) {
+  #peek-egg {
+    display: none;
+  }
+}
+
 /* ---------- RESPONSIVE ---------- */
 
 /* Tablets and small screens */
