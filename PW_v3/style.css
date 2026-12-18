@@ -356,6 +356,18 @@ nav a.here {
   background: var(--border);
   margin-top: 0.9em;
 }
+/* phone screenshots side by side: each img's inline flex = width/height,
+   so every shot in a row comes out the same height */
+.entry-section .shots {
+  display: flex;
+  gap: 0.6em;
+  margin-top: 0.9em;
+}
+.entry-section .shots img {
+  min-width: 0;
+  height: auto;
+  margin-top: 0;
+}
 
 .company-logo {
   height: 20px;
