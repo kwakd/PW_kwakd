@@ -92,7 +92,10 @@
     // down the page you get the further he tips out sideways -- head first,
     // falling toward the page -- while his hand keeps hold of the frame.
     // Pivot is his bottom corner by the frame.
-    const lean = -3 - 33 * p, dx = 107 - 64 * (0.3 + 0.3 * p);
+    // At the very top he is fully behind the frame (dx 128 clears even his
+    // hanging arm's stroke); he slides into his usual pose over the first 10%.
+    const s = Math.min(1, p / 0.1);
+    const lean = (-3 - 33 * p) * s, dx = 128 - s * (128 - (107 - 64 * (0.3 + 0.3 * p)));
     // the far hand grips the frame at head height: the window-edge point
     // (148, 70) taken back into his own leaned coordinates...
     const r = -lean * Math.PI / 180, ex = 148 - dx - 107, ey = 70 - 121;
