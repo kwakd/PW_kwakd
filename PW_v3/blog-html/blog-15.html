@@ -4,11 +4,11 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>blog #15: racerproto / grow — david kwak</title>
-    <meta name="description" content="The first two weeks of December: racerproto went from v0.2 to v0.6 with ledge hangs, new obstacles and replay highlights, and grow got adventures, Focus Camp and meadows that feel lived in." />
+    <meta name="description" content="December: racerproto went from v0.2 to v0.6 with ledge hangs, new obstacles and replay highlights, and grow got adventures, Focus Camp, new meadows, little games and a chess table." />
     <link rel="canonical" href="https://kwakd.netlify.app/blog-html/blog-15.html" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="blog #15: racerproto / grow — david kwak" />
-    <meta property="og:description" content="The first two weeks of December: racerproto went from v0.2 to v0.6 with ledge hangs, new obstacles and replay highlights, and grow got adventures, Focus Camp and meadows that feel lived in." />
+    <meta property="og:description" content="December: racerproto went from v0.2 to v0.6 with ledge hangs, new obstacles and replay highlights, and grow got adventures, Focus Camp, new meadows, little games and a chess table." />
     <meta property="og:url" content="https://kwakd.netlify.app/blog-html/blog-15.html" />
     <meta property="og:image" content="https://kwakd.netlify.app/img/blog/b15/b15_sc.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -216,6 +216,68 @@
             alt="grow — New Year's Eve fireworks over the meadow"
             loading="lazy" decoding="async" />
         </div>
+      </div>
+
+      <div class="entry-section">
+        <div class="entry-section-head">december-2026 [weeks 3-4] [grow]</div>
+        <p>
+          Racerproto stayed at 0.6 for the rest of the month, because the
+          second half of December all went into <strong>grow</strong>. The
+          theme was giving the friends more to do. They blow bubbles, juggle,
+          fish off the bank and play beach volleyball. On the snow meadows
+          they build snowmen, and in the autumn grove they jump into leaf
+          piles. They do things with each other too: make up after a tiff
+          with a flower, cure someone's hiccups with a "BOO!", throw a
+          surprise birthday. And on holidays a visitor passes overhead, like
+          a cupid on Valentine's or a witch on her broom on Halloween night.
+        </p>
+        <p>
+          There are more meadows, and the old ones got a horizon. New this
+          time: a <strong>Hanok village</strong>, a <strong>Shrine
+          path</strong>, a <strong>Concert</strong> meadow with a bandshell
+          and its own band, and <strong>First Light</strong>, a sunrise
+          meadow you unlock at the end of a welcome tour that an older friend
+          gives each new one. Golden hour became Golden Time and got a whole
+          valley behind its wheat. Sunflower field finally has a field of
+          sunflowers, Town park has a clock tower that shows the real time,
+          and Sunny Coast has a lighthouse whose lamp turns at night.
+        </p>
+        <img
+          src="../img/blog/b15/b15_grow_golden_time.jpg"
+          alt="grow — Golden Time's valley: by day, at the golden minute, and at night"
+          loading="lazy" decoding="async"
+        />
+        <p>
+          Little games live in the meadow now. There's a mailbox with the
+          day's word, a sudoku table and a card table for solitaire, and since the
+          29th a <strong>chess table</strong> where you play one of your own
+          friends, with three levels, a daily puzzle and 547 more to practise.
+          The friends use them too: they read the mail and sit down two at a
+          time to play cards or chess. For days without words there's a
+          doodle a day, and a sleep timer lets the meadow play on with the
+          phone locked and fade out.
+        </p>
+        <div class="shots">
+          <img src="../img/blog/b15/b15_grow_concert.jpg" style="flex: 1"
+            alt="grow — the Concert meadow: a bandshell, a harp, a flute and a singing statue"
+            loading="lazy" decoding="async" />
+          <img src="../img/blog/b15/b15_grow_chess.jpg" style="flex: 1"
+            alt="grow — a chess table in the meadow"
+            loading="lazy" decoding="async" />
+          <img src="../img/blog/b15/b15_grow_hanok.jpg" style="flex: 1"
+            alt="grow — the Hanok village meadow"
+            loading="lazy" decoding="async" />
+        </div>
+        <p>
+          The rest of the work was fixes. On the phone, the meadow froze for
+          an eighth of a second about every 20 seconds. Instruments traced it
+          to iOS taking about 100 ms to start a sound, so every sound now
+          starts off the main thread. Zooming is smooth in all 39 meadows. A
+          photo picked before it had finished loading no longer goes missing.
+          A full review of one build turned up 27 problems, and all of them
+          are fixed. None of this is merged yet, but it is all heading for
+          the release.
+        </p>
       </div>
     </div>
 
